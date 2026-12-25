@@ -17,7 +17,8 @@ import { platformStackOptions } from "../components/native/stackOptions";
 import { OSBridge } from "../components/os/OSBridge";
 import { ExpandHost } from "../components/ui/ExpandCard";
 import { ReduceMotionSync, useEntranceReady } from "../lib/motion";
-import { navigationThemes, useAppColorScheme } from "../lib/theme";
+import { ReminderSync } from "../lib/planner/notify";
+import { navigationThemes, useAppColorScheme, useThemeColors } from "../lib/theme";
 import { ToastHost } from "../components/ui/Toast";
 
 // Only Quick view has a document; the phone's type check has no DOM types.
@@ -57,6 +58,13 @@ export const unstable_settings = {
 export default function RootLayout() {
   const scheme = useAppColorScheme();
   const entranceReady = useEntranceReady();
+  const colors = useThemeColors();
+  // Shown per screen here, never from inside a screen: a header that flips on after mount remounts the screen.
+  const header = {
+    headerShown: true,
+    headerShadowVisible: false,
+    headerStyle: Platform.OS === "web" ? { backgroundColor: colors.background } : undefined,
+  };
 
   useLayoutEffect(() => {
     // Native applies app.json's userInterfaceStyle itself; on web nothing reads it, so seed NativeWind's store.
@@ -90,8 +98,17 @@ export default function RootLayout() {
                     screenOptions={{
                       headerShown: false,
                       ...platformStackOptions,
+                      contentStyle: { backgroundColor: colors.background },
                     }}
-                  />
+                  >
+                    <Stack.Screen name="(tabs)" />
+                    <Stack.Screen name="add" options={{ ...header, presentation: "modal", title: "New" }} />
+                    <Stack.Screen name="quick" options={{ ...header, presentation: "modal", title: "Quick entry" }} />
+                    <Stack.Screen name="dates" options={{ ...header, title: "Important dates", headerBackTitle: "Back" }} />
+                    <Stack.Screen name="search" options={{ ...header, title: "Search", headerBackTitle: "Back" }} />
+                    <Stack.Screen name="note/[id]" options={{ ...header, title: "Note", headerBackTitle: "Notes" }} />
+                  </Stack>
+                  <ReminderSync />
                 </ExpandHost>
                 <ToastHost />
               </ThemeProvider>

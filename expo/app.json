@@ -1,13 +1,17 @@
 {
   "expo": {
-    "name": "Untitled",
+    "name": "Plannora",
     "slug": "p9aa6df446f9345c08a86d0eff9190998",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
     "scheme": "p9aa6df446f9345c08a86d0eff9190998",
-    "platforms": ["ios", "android", "web"],
+    "platforms": [
+      "ios",
+      "android",
+      "web"
+    ],
     "ios": {
       "supportsTablet": false,
       "requireFullScreen": true,
@@ -27,7 +31,17 @@
       "expo-font"
     ],
     "android": {
-      "package": "app.p9aa6df446f9345c08a86d0eff9190998"
+      "package": "app.p9aa6df446f9345c08a86d0eff9190998",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/icon.png",
+        "backgroundColor": "#0c1f4d"
+      }
+    },
+    "backgroundColor": "#0b1428",
+    "splash": {
+      "image": "./assets/icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0c1f4d"
     }
   }
 }
