@@ -173,7 +173,7 @@ export default function AddScreen() {
     toast.show({ message: "Deleted", action: { label: "Undo", onPress: () => planner.restore(before) } });
   };
 
-  const field = { fontSize: 17, lineHeight: 22, color: c.foreground, minHeight: 44, paddingVertical: 10 };
+  const field = { fontSize: 17, lineHeight: 22, color: c.foreground, minHeight: 44, paddingVertical: 10, outlineWidth: 0 };
   const titlePlaceholder = kind === "plan" ? "Title" : kind === "task" ? "Task name" : kind === "date" ? "Name, such as Amina's birthday" : "Write your note";
 
   return (

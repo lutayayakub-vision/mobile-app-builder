@@ -76,7 +76,7 @@ export default function NoteScreen() {
           placeholderTextColor={c.mutedForeground}
           accessibilityLabel="Note"
           textAlignVertical="top"
-          style={{ flex: 1, minHeight: 240, fontSize: 17, lineHeight: 24, color: c.foreground }}
+          style={{ flex: 1, minHeight: 240, fontSize: 17, lineHeight: 24, color: c.foreground, outlineWidth: 0 }}
         />
       </ScrollView>
     </KeyboardAvoidingView>

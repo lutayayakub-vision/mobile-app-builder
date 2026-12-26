@@ -53,7 +53,7 @@ export function ItemRow({ item, today, showDay = false, overdue = false }: { ite
     }
   } else {
     const kind = dateKindOf(item.date.kind).label;
-    detail = item.kind === "date" && item.years ? (item.date.kind === "birthday" ? `Turns ${item.years}` : `${kind}, ${item.years} years`) : kind;
+    detail = !item.years ? kind : item.date.kind === "birthday" ? `Turns ${item.years}` : `${kind}, ${item.years} years`;
   }
 
   const day = parseDay(item.day);
@@ -85,9 +85,9 @@ export function ItemRow({ item, today, showDay = false, overdue = false }: { ite
               {fmtTime(item.plan.end)}
             </Text>
           </>
-        ) : (
+        ) : item.kind === "date" ? (
           <Icon name={dateKindOf(item.date.kind).icon} size={24} color={c.accent} />
-        )}
+        ) : null}
       </View>
       <View className="flex-1 pr-stack">
         <Text className={cn("text-[17px] leading-[22px]", done && "text-muted-foreground")} style={done ? { textDecorationLine: "line-through" } : undefined}>

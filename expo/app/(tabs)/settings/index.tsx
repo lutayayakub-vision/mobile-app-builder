@@ -63,7 +63,7 @@ export default function SettingsScreen() {
             autoCapitalize="words"
             textContentType="givenName"
             accessibilityLabel="Your name"
-            style={{ fontSize: 17, color: c.foreground, minHeight: 44 }}
+            style={{ fontSize: 17, color: c.foreground, minHeight: 44, outlineWidth: 0 }}
           />
         </Group>
 

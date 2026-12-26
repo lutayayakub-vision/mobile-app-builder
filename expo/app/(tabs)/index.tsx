@@ -94,7 +94,8 @@ export default function HomeScreen() {
         contentContainerStyle={[readable, padding]}
         ListHeaderComponent={
           <View className="px-margin pt-inset">
-            <Animated.View entering={enter(0)} className="flex-row items-center justify-between">
+            <Animated.View entering={enter(0)}>
+              <View className="flex-row items-center justify-between">
               <Text className="flex-1 text-[15px] text-muted-foreground">{name ? `${greeting(now.getHours())}, ${name}` : greeting(now.getHours())}</Text>
               <Pressable
                 accessibilityRole="button"
@@ -104,14 +105,17 @@ export default function HomeScreen() {
               >
                 <Icon name="magnifyingglass" size={24} color={c.foreground} />
               </Pressable>
+              </View>
             </Animated.View>
-            <Animated.View entering={enter(1)} className="mt-stack flex-row items-center gap-item" accessibilityRole="header" accessible accessibilityLabel={fmtDay(today, { weekday: "long", day: "numeric", month: "long", year: "numeric" })}>
+            <Animated.View entering={enter(1)}>
+              <View className="flex-row items-center gap-item" accessibilityRole="header" accessible accessibilityLabel={fmtDay(today, { weekday: "long", day: "numeric", month: "long", year: "numeric" })}>
               <DisplayText size={72} weight="800" letterSpacing={-3} style={{ color: c.foreground, lineHeight: 84, fontVariant: ["tabular-nums"] }}>
                 {now.getDate()}
               </DisplayText>
               <View className="flex-1">
                 <Text className="text-[22px] font-bold leading-[28px]">{fmtDay(today, { weekday: "long" })}</Text>
                 <Text className="text-[15px] leading-[20px] text-muted-foreground">{fmtDay(today, { month: "long", year: "numeric" })}</Text>
+              </View>
               </View>
             </Animated.View>
             <Animated.View entering={enter(2)}>

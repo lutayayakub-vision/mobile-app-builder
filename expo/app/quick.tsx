@@ -99,7 +99,7 @@ export default function QuickEntryScreen() {
             placeholder={kind === "plan" ? "Dinner with Sam" : kind === "task" ? "Pay the electricity bill" : "An idea, a thought, anything"}
             placeholderTextColor={c.mutedForeground}
             accessibilityLabel="What to remember"
-            style={{ fontSize: 17, lineHeight: 22, color: c.foreground, minHeight: kind === "note" ? 110 : 44, paddingVertical: 10, textAlignVertical: "top" }}
+            style={{ fontSize: 17, lineHeight: 22, color: c.foreground, minHeight: kind === "note" ? 110 : 44, paddingVertical: 10, textAlignVertical: "top", outlineWidth: 0 }}
           />
         </View>
         {kind === "plan" ? (
