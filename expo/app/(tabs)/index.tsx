@@ -4,6 +4,7 @@ import { FlatList, KeyboardAvoidingView, Platform, Pressable, SectionList, View 
 import Animated from "react-native-reanimated";
 
 import { useNow } from "@/components/native";
+import { Glass } from "@/components/planner/Glass";
 import { Icon } from "@/components/planner/Icon";
 import { ItemRow, RowSeparator } from "@/components/planner/ItemRow";
 import { useTabScreenPadding } from "@/components/planner/screen";
@@ -19,6 +20,7 @@ import { type DayItem, isOverdue, itemsForDay, sortTasks, upcomingDates, upcomin
 import { addDays, atTime, dayKey, fmtDay } from "@/lib/planner/dates";
 import { planner, usePlanner, usePlannerLoaded } from "@/lib/planner/store";
 import { tabAction } from "@/lib/tabs";
+import { Backdrop } from "@/components/planner/Backdrop";
 import { useThemeColors } from "@/lib/theme";
 
 interface HomeSection {
@@ -86,6 +88,7 @@ export default function HomeScreen() {
   const name = data.settings.name.trim();
   return (
     <KeyboardAvoidingView style={{ flex: 1, backgroundColor: c.background }} behavior={Platform.OS === "ios" ? "padding" : "height"}>
+      <Backdrop />
       <SectionList
         sections={loaded ? sections : []}
         keyExtractor={(item) => item.key}
@@ -94,6 +97,7 @@ export default function HomeScreen() {
         contentContainerStyle={[readable, padding]}
         ListHeaderComponent={
           <View className="px-margin pt-inset">
+            <Glass className="rounded-hero px-inset pb-inset pt-stack">
             <Animated.View entering={enter(0)}>
               <View className="flex-row items-center justify-between">
               <Text className="flex-1 text-[15px] text-muted-foreground">{name ? `${greeting(now.getHours())}, ${name}` : greeting(now.getHours())}</Text>
@@ -122,6 +126,7 @@ export default function HomeScreen() {
               <Text className="mb-inset mt-inline text-[17px] leading-[22px] text-muted-foreground">{loaded ? summary : " "}</Text>
               <GlassButton label="Add a Plan" systemImage="plus" prominent fullWidth onPress={() => router.push({ pathname: "/add", params: { type: "plan" } })} />
             </Animated.View>
+            </Glass>
           </View>
         }
         renderSectionHeader={({ section }) => (
@@ -183,7 +188,7 @@ export default function HomeScreen() {
                       accessibilityLabel={`Note: ${note.text}`}
                       onPress={() => router.push({ pathname: "/note/[id]", params: { id: note.id } })}
                       style={{ width: 190, minHeight: 116 }}
-                      className="justify-between rounded-card border-hairline border-border bg-card p-inset active:opacity-80"
+                      className="justify-between rounded-card border border-white/70 bg-white/55 p-inset active:opacity-80 dark:border-white/15 dark:bg-white/[0.07]"
                     >
                       <Text numberOfLines={3} className="text-[15px] leading-[20px]">
                         {note.text}

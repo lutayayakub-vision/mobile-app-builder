@@ -8,6 +8,7 @@ import { Text } from "@/components/ui/Text";
 import { useToast } from "@/components/ui/Toast";
 import { readable } from "@/lib/layout";
 import { planner, usePlanner } from "@/lib/planner/store";
+import { Backdrop } from "@/components/planner/Backdrop";
 import { useThemeColors } from "@/lib/theme";
 
 export default function NoteScreen() {
@@ -43,6 +44,7 @@ export default function NoteScreen() {
 
   return (
     <KeyboardAvoidingView style={{ flex: 1, backgroundColor: c.background }} behavior={Platform.OS === "ios" ? "padding" : "height"}>
+      <Backdrop />
       <HeaderActions
         actions={[
           {

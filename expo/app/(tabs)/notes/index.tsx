@@ -11,6 +11,7 @@ import { readable } from "@/lib/layout";
 import { dayKey, relativeDay } from "@/lib/planner/dates";
 import { planner, usePlanner, usePlannerLoaded } from "@/lib/planner/store";
 import { tabAction } from "@/lib/tabs";
+import { Backdrop } from "@/components/planner/Backdrop";
 import { useThemeColors } from "@/lib/theme";
 
 const openNote = (id: string) => router.push({ pathname: "/note/[id]", params: { id } });
@@ -33,6 +34,7 @@ export default function NotesScreen() {
 
   return (
     <KeyboardAvoidingView style={{ flex: 1, backgroundColor: c.background }} behavior={Platform.OS === "ios" ? "padding" : "height"}>
+      <Backdrop />
       <HeaderActions actions={[{ icon: "square.and.pencil", label: "New note", onPress: () => openNote(planner.saveNote("")) }]} />
       <FlatList
         data={loaded ? notes : []}

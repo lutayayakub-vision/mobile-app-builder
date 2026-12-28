@@ -9,6 +9,7 @@ import { readable } from "@/lib/layout";
 import { upcomingDates } from "@/lib/planner/agenda";
 import { dayKey } from "@/lib/planner/dates";
 import { usePlanner, usePlannerLoaded } from "@/lib/planner/store";
+import { Backdrop } from "@/components/planner/Backdrop";
 import { useThemeColors } from "@/lib/theme";
 
 const addDate = () => router.push({ pathname: "/add", params: { type: "date" } });
@@ -24,6 +25,7 @@ export default function DatesScreen() {
 
   return (
     <View style={{ flex: 1, backgroundColor: c.background }}>
+      <Backdrop />
       <HeaderActions actions={[{ icon: "plus", label: "Add a date", onPress: addDate }]} />
       <FlatList
         data={loaded ? items : []}

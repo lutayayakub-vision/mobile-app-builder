@@ -5,6 +5,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { DateField, SegmentedControl } from "@/components/native";
 import { Chips, Divider, Group } from "@/components/planner/form";
+import { Glass } from "@/components/planner/Glass";
 import { Icon } from "@/components/planner/Icon";
 import { GlassButton } from "@/components/ui/GlassButton";
 import { Text } from "@/components/ui/Text";
@@ -12,6 +13,7 @@ import { success } from "@/lib/haptics";
 import { readable } from "@/lib/layout";
 import { addDays, dayKey, fmtTime, hmOfMinutes, minutesOf, relativeDay, toHM } from "@/lib/planner/dates";
 import { planner } from "@/lib/planner/store";
+import { Backdrop } from "@/components/planner/Backdrop";
 import { useThemeColors } from "@/lib/theme";
 
 type Kind = "plan" | "task" | "note";
@@ -73,6 +75,7 @@ export default function QuickEntryScreen() {
 
   return (
     <KeyboardAvoidingView style={{ flex: 1, backgroundColor: c.background }} behavior={Platform.OS === "ios" ? "padding" : "height"}>
+      <Backdrop />
       <ScrollView
         contentInsetAdjustmentBehavior="automatic"
         keyboardShouldPersistTaps="handled"
@@ -88,7 +91,7 @@ export default function QuickEntryScreen() {
           value={kind}
           onChange={setKind}
         />
-        <View className="mt-inset rounded-card bg-card px-inset py-stack">
+        <Glass className="mt-inset px-inset py-stack">
           <TextInput
             value={text}
             onChangeText={setText}
@@ -101,7 +104,7 @@ export default function QuickEntryScreen() {
             accessibilityLabel="What to remember"
             style={{ fontSize: 17, lineHeight: 22, color: c.foreground, minHeight: kind === "note" ? 110 : 44, paddingVertical: 10, textAlignVertical: "top", outlineWidth: 0 }}
           />
-        </View>
+        </Glass>
         {kind === "plan" ? (
           <Group>
             <DateField label="Date" value={date} onChange={setDate} />

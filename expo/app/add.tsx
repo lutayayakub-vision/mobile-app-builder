@@ -5,6 +5,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { DateField, HeaderActions, SegmentedControl, Stepper, Toggle } from "@/components/native";
 import { Chips, Divider, Group } from "@/components/planner/form";
+import { Glass } from "@/components/planner/Glass";
 import { GlassButton } from "@/components/ui/GlassButton";
 import { Text } from "@/components/ui/Text";
 import { useToast } from "@/components/ui/Toast";
@@ -14,6 +15,7 @@ import { atTime, dayKey, parseDay, toHM } from "@/lib/planner/dates";
 import { CATEGORIES, DATE_KINDS, DATE_REMIND_OPTIONS, PRIORITIES, REMINDER_OPTIONS, REPEAT_UNITS } from "@/lib/planner/labels";
 import { planner } from "@/lib/planner/store";
 import type { CategoryId, DateKind, Priority, Repeat, RepeatUnit } from "@/lib/planner/types";
+import { Backdrop } from "@/components/planner/Backdrop";
 import { useThemeColors } from "@/lib/theme";
 
 type Kind = "plan" | "task" | "note" | "date";
@@ -178,6 +180,7 @@ export default function AddScreen() {
 
   return (
     <KeyboardAvoidingView style={{ flex: 1, backgroundColor: c.background }} behavior={Platform.OS === "ios" ? "padding" : "height"}>
+      <Backdrop />
       <HeaderActions actions={[{ icon: "checkmark", label: "Save", onPress: save }]} tint={c.accent} />
       <ScrollView
         contentInsetAdjustmentBehavior="automatic"
@@ -186,7 +189,7 @@ export default function AddScreen() {
       >
         {editing || params.fromNote ? null : <SegmentedControl options={KINDS} value={kind} onChange={(value) => { set({ kind: value }); setError(""); }} />}
 
-        <View className={editing || params.fromNote ? "rounded-card bg-card px-inset py-stack" : "mt-inset rounded-card bg-card px-inset py-stack"}>
+        <Glass className={editing || params.fromNote ? "px-inset py-stack" : "mt-inset px-inset py-stack"}>
           <TextInput
             value={form.title}
             onChangeText={(title) => { set({ title }); setError(""); }}
@@ -212,7 +215,7 @@ export default function AddScreen() {
               />
             </>
           )}
-        </View>
+        </Glass>
         {error ? <Text className="ml-inset mt-stack text-[15px] font-semibold text-destructive">{error}</Text> : null}
 
         {kind === "plan" ? (

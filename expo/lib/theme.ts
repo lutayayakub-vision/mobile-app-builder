@@ -29,6 +29,11 @@ export const palette = {
     destructiveForeground: "#ffffff",
     border: "#dde1e9",
     input: "#eaedf2",
+    glass: "rgba(255,255,255,0.58)",
+    glassBorder: "rgba(255,255,255,0.9)",
+    glowA: "#a9c4ef",
+    glowB: "#c7c1f1",
+    glowC: "#b3dfe6",
   },
   dark: {
     background: "#0b1428",
@@ -47,6 +52,11 @@ export const palette = {
     destructiveForeground: "#000000",
     border: "#26355a",
     input: "#1b2947",
+    glass: "rgba(255,255,255,0.07)",
+    glassBorder: "rgba(255,255,255,0.14)",
+    glowA: "#2c4f93",
+    glowB: "#3a3382",
+    glowC: "#17566a",
   },
 } as const;
 

@@ -18,6 +18,7 @@ import { anniversaryIn } from "@/lib/planner/importantDates";
 import { occurrencesBetween } from "@/lib/planner/recurrence";
 import { planner, usePlanner, usePlannerLoaded } from "@/lib/planner/store";
 import { tabAction } from "@/lib/tabs";
+import { Backdrop } from "@/components/planner/Backdrop";
 import { useThemeColors } from "@/lib/theme";
 import { cn } from "@/lib/utils";
 
@@ -204,6 +205,7 @@ export default function CalendarScreen() {
 
   return (
     <View style={{ flex: 1, backgroundColor: c.background }}>
+      <Backdrop />
       <HeaderActions actions={[{ icon: "gift", label: "Important dates", onPress: () => router.push("/dates") }]} />
       <FlatList
         data={rows}
@@ -276,7 +278,7 @@ function SlotItem({ item }: { item: DayItem }) {
       accessibilityRole="button"
       accessibilityLabel={`${title}, ${detail}`}
       onPress={() => openItem(item)}
-      className="mt-inline min-h-[52px] flex-row items-center rounded-control border-hairline border-border bg-card pl-item active:opacity-80"
+      className="mt-inline min-h-[52px] flex-row items-center rounded-control border border-white/70 bg-white/55 pl-item active:opacity-80 dark:border-white/15 dark:bg-white/[0.07]"
     >
       <View className="flex-1 py-stack">
         <Text className={cn("text-[17px] leading-[22px]", done && "text-muted-foreground")} style={done ? { textDecorationLine: "line-through" } : undefined}>

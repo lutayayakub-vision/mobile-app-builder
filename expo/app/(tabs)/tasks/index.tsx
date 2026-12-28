@@ -13,6 +13,7 @@ import { dayKey } from "@/lib/planner/dates";
 import { usePlanner, usePlannerLoaded } from "@/lib/planner/store";
 import type { Task } from "@/lib/planner/types";
 import { tabAction } from "@/lib/tabs";
+import { Backdrop } from "@/components/planner/Backdrop";
 import { useThemeColors } from "@/lib/theme";
 
 const newTask = () => router.push({ pathname: "/add", params: { type: "task" } });
@@ -39,6 +40,7 @@ export default function TasksScreen() {
   const empty = loaded && data.tasks.length === 0;
   return (
     <View style={{ flex: 1, backgroundColor: c.background }}>
+      <Backdrop />
       <HeaderActions actions={[{ icon: "plus", label: "New task", onPress: newTask }]} />
       <SectionList
         sections={sections}

@@ -15,6 +15,7 @@ import { CATEGORIES } from "@/lib/planner/labels";
 import { search, type SearchResult, type SearchWhen } from "@/lib/planner/search";
 import { usePlanner } from "@/lib/planner/store";
 import type { CategoryId } from "@/lib/planner/types";
+import { Backdrop } from "@/components/planner/Backdrop";
 import { useThemeColors } from "@/lib/theme";
 import { cn } from "@/lib/utils";
 
@@ -39,6 +40,7 @@ export default function SearchScreen() {
 
   return (
     <KeyboardAvoidingView style={{ flex: 1, backgroundColor: c.background }} behavior={Platform.OS === "ios" ? "padding" : "height"}>
+      <Backdrop />
       <FlatList
         data={results}
         keyExtractor={(r) => r.key}

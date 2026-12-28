@@ -2,6 +2,8 @@ import type { ReactNode } from "react";
 import { Pressable, View } from "react-native";
 
 import { Text } from "@/components/ui/Text";
+
+import { Glass } from "./Glass";
 import { tick } from "@/lib/haptics";
 import { cn } from "@/lib/utils";
 
@@ -10,7 +12,7 @@ export function Group({ label, footer, children }: { label?: string; footer?: st
   return (
     <View className="mt-group">
       {label ? <Text className="mb-stack ml-inset text-[13px] text-muted-foreground">{label}</Text> : null}
-      <View className="rounded-card bg-card px-inset py-stack">{children}</View>
+      <Glass className="px-inset py-stack">{children}</Glass>
       {footer ? <Text className="ml-inset mt-stack text-[13px] leading-[18px] text-muted-foreground">{footer}</Text> : null}
     </View>
   );
@@ -41,7 +43,7 @@ export function Chips<T extends string | number | null>({ options, isSelected, o
               tick();
               onPress(o.value);
             }}
-            className={cn("min-h-[44px] justify-center rounded-full px-4 active:opacity-70", selected ? "bg-primary" : "bg-secondary")}
+            className={cn("min-h-[44px] justify-center rounded-full px-4 active:opacity-70", selected ? "bg-primary" : "bg-foreground/[0.07]")}
           >
             <Text className={cn("text-[15px]", selected ? "font-semibold text-primary-foreground" : "text-foreground")}>{o.label}</Text>
           </Pressable>

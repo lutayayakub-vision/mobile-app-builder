@@ -16,6 +16,7 @@ import { dayKey } from "@/lib/planner/dates";
 import { DATE_REMIND_OPTIONS, REMINDER_OPTIONS } from "@/lib/planner/labels";
 import { planner, usePlanner } from "@/lib/planner/store";
 import type { PromptSetting } from "@/lib/planner/types";
+import { Backdrop } from "@/components/planner/Backdrop";
 import { useThemeColors } from "@/lib/theme";
 
 const timeOf = (p: PromptSetting) => new Date(2026, 0, 1, p.hour, p.minute);
@@ -53,6 +54,7 @@ export default function SettingsScreen() {
 
   return (
     <KeyboardAvoidingView style={{ flex: 1, backgroundColor: c.background }} behavior={Platform.OS === "ios" ? "padding" : "height"}>
+      <Backdrop />
       <ScrollView contentInsetAdjustmentBehavior="automatic" keyboardShouldPersistTaps="handled" contentContainerStyle={[readable, padding, { paddingHorizontal: 16 }]}>
         <Group label="Your name" footer="Used only for the greeting on Home.">
           <TextInput
