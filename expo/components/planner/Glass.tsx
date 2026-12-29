@@ -18,7 +18,8 @@ export function Glass({ className, style, children }: GlassProps) {
   return (
     <View className={cn("overflow-hidden rounded-card", className)} style={[{ backgroundColor: c.glass, borderColor: c.glassBorder, borderWidth: 1 }, style]}>
       <BlurView pointerEvents="none" intensity={dark ? 30 : 45} tint={dark ? "dark" : "light"} style={StyleSheet.absoluteFill} />
-      {children}
+      {/* A text field is not a positioned element in the browser, so on its own it would paint under the blur. */}
+      <View>{children}</View>
     </View>
   );
 }
